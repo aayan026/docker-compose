@@ -1,0 +1,38 @@
+@model TaskItem
+@{
+    ViewData["Title"] = "Tapşırığın detalları";
+}
+
+<div class="row justify-content-center">
+    <div class="col-12 col-md-8 col-lg-6">
+        <div class="card">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                    <h4>@Model.Title</h4>
+                    <span class="badge priority-badge priority-@Model.Priority">@Model.Priority</span>
+                </div>
+                <p class="text-muted">@(string.IsNullOrWhiteSpace(Model.Description) ? "Təsvir yoxdur." : Model.Description)</p>
+                <hr />
+                <dl class="row mb-0">
+                    <dt class="col-sm-4">Status</dt>
+                    <dd class="col-sm-8">
+                        @if (Model.IsCompleted)
+                        {
+                            <span class="badge bg-success">Tamamlanıb</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-warning text-dark">Davam edir</span>
+                        }
+                    </dd>
+                    <dt class="col-sm-4">Yaradılma tarixi</dt>
+                    <dd class="col-sm-8">@Model.CreatedAt.ToString("dd.MM.yyyy HH:mm")</dd>
+                </dl>
+                <div class="d-flex gap-2 mt-4">
+                    <a class="btn btn-outline-primary" asp-action="Edit" asp-route-id="@Model.Id">Redaktə et</a>
+                    <a class="btn btn-outline-secondary" asp-action="Index">Geri</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

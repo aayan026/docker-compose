@@ -1,0 +1,26 @@
+@model TaskItem
+@{
+    ViewData["Title"] = "Tapşırığı sil";
+}
+
+<div class="row justify-content-center">
+    <div class="col-12 col-md-8 col-lg-6">
+        <div class="card border-danger">
+            <div class="card-body">
+                <h4 class="text-danger mb-3"><i class="bi bi-exclamation-triangle"></i> Silinməni təsdiqlə</h4>
+                <p>Bu tapşırığı silmək istədiyinizə əminsiniz?</p>
+                <div class="bg-light p-3 rounded mb-4">
+                    <strong>@Model.Title</strong>
+                    <p class="text-muted mb-0">@Model.Description</p>
+                </div>
+                <form asp-action="Delete" method="post">
+                    <input type="hidden" asp-for="Id" />
+                    <button type="submit" class="btn btn-danger">
+                        <i class="bi bi-trash"></i> Bəli, sil
+                    </button>
+                    <a asp-action="Index" class="btn btn-outline-secondary">Ləğv et</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

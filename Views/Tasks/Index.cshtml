@@ -1,0 +1,65 @@
+@model IEnumerable<TaskItem>
+@{
+    ViewData["Title"] = "Tapşırıqlar";
+    var total = Model.Count();
+    var done = Model.Count(t => t.IsCompleted);
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+    <div>
+        <h2 class="mb-0">Tapşırıqlar</h2>
+        <span class="text-muted">@done / @total tamamlanıb</span>
+    </div>
+    <a class="btn btn-primary" asp-action="Create">
+        <i class="bi bi-plus-lg"></i> Yeni tapşırıq
+    </a>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="text-center py-5 text-muted">
+        <i class="bi bi-inbox" style="font-size: 2.5rem;"></i>
+        <p class="mt-3">Hələ heç bir tapşırıq yoxdur. Yeni tapşırıq əlavə edin.</p>
+    </div>
+}
+else
+{
+    <div class="row g-3">
+        @foreach (var task in Model)
+        {
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="card task-card h-100 @(task.IsCompleted ? "task-done" : "")">
+                    <div class="card-body d-flex flex-column">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <h5 class="card-title mb-0 @(task.IsCompleted ? "text-decoration-line-through text-muted" : "")">
+                                @task.Title
+                            </h5>
+                            <span class="badge priority-badge priority-@task.Priority">
+                                @task.Priority
+                            </span>
+                        </div>
+                        <p class="card-text text-muted small flex-grow-1">
+                            @(string.IsNullOrWhiteSpace(task.Description) ? "Təsvir yoxdur." : task.Description)
+                        </p>
+                        <p class="card-text">
+                            <small class="text-muted">
+                                <i class="bi bi-calendar3"></i> @task.CreatedAt.ToString("dd.MM.yyyy HH:mm")
+                            </small>
+                        </p>
+                        <div class="d-flex gap-2 mt-2">
+                            <form asp-action="ToggleComplete" asp-route-id="@task.Id" method="post" class="flex-grow-1">
+                                <button type="submit" class="btn btn-sm w-100 @(task.IsCompleted ? "btn-outline-secondary" : "btn-outline-success")">
+                                    <i class="bi @(task.IsCompleted ? "bi-arrow-counterclockwise" : "bi-check-lg")"></i>
+                                    @(task.IsCompleted ? "Geri qaytar" : "Tamamla")
+                                </button>
+                            </form>
+                            <a class="btn btn-sm btn-outline-danger" asp-action="Delete" asp-route-id="@task.Id">
+                                <i class="bi bi-trash"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
